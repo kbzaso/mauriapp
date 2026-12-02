@@ -1039,8 +1039,13 @@ function pickMime(){
   return "";
 }
 function fmtSecs(ms){ const s = Math.floor(ms/1000); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function needPinFirst(){
+  if(AI.needPin && !AI.pin){ toast("Primero escriba el PIN de la demo (botón IA)"); return true; }
+  return false;
+}
 async function startRec(){
   if(AI.busy){ toast("Espere la respuesta anterior"); return; }
+  if(needPinFirst()) return;
   let stream;
   try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
   catch(e){ toast("No hay permiso para usar el micrófono"); return; }
@@ -1058,7 +1063,8 @@ async function startRec(){
     const blob = new Blob(r.chunks, {type: (mr.mimeType || mime || "audio/webm").split(";")[0]});
     handleAudio(blob, "own");
   };
-  mr.start(250);
+  // No timeslice: iPhone Safari splits MP4 into fragments that transcription can reject.
+  mr.start();
   rec.timer = setInterval(()=>{
     const ms = Date.now() - rec.started; $("#recTime").textContent = fmtSecs(ms);
     if(ms >= MAX_REC_MS) stopRec();
@@ -1077,6 +1083,7 @@ $("#audioFile").addEventListener("change", e=>{
   const f = e.target.files && e.target.files[0]; e.target.value = "";
   if(!f) return;
   if(f.size > 24*1024*1024){ toast("El audio es demasiado grande"); return; }
+  if(needPinFirst()) return;
   handleAudio(f, "fwd", f.name);
 });
 
