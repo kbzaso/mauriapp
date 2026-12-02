@@ -1,0 +1,11 @@
+{
+  "name": "mis-casos-maqueta",
+  "private": true,
+  "description": "Maqueta de gestión de casos para Don Mauricio (Calle Larga). Datos de ejemplo.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
