@@ -39,7 +39,7 @@ const PIN = process.env.DEMO_PIN || "";
 const INDEX = path.join(__dirname, "index.html");
 const BASE = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
 
-const MAX_CHAT_BYTES = 1_000_000;        // conversation JSON
+const MAX_CHAT_BYTES = 30 * 1024 * 1024; // conversation JSON, may include one photo or PDF
 const MAX_AUDIO_BYTES = 24 * 1024 * 1024; // OpenAI limit is 25 MB
 
 const STT_PROMPT = "Mensaje de voz en español de Chile sobre gestión de salud municipal. " +
