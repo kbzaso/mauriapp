@@ -18,6 +18,7 @@ No es un producto. Es una demo para mostrar en un teléfono, conversar y recoger
   - Recetas y documentos.
   - Notas.
 - **Nuevo caso:** pegue un mensaje de WhatsApp y la maqueta rellena nombre, RUT, fecha de nacimiento y teléfono.
+- **Teléfonos:** todos se tratan como celulares de Chile. Si el número viene sin código (por ejemplo `8765 4321`), se agrega `+56 9`.
 - **Botones de WhatsApp:** abren WhatsApp con un mensaje ya escrito (enlace `wa.me`). No envían nada solos ni hay integración con WhatsApp.
 - **Adjuntos estilo WhatsApp:** fotos y PDF, por ejemplo recetas u órdenes, guardados en la ficha del paciente.
 
