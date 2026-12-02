@@ -34,7 +34,8 @@ const KEY = process.env.AI_KEY || process.env.OPENAI_API_KEY || "";
 const CHAT_MODEL = process.env.OPENAI_MODEL || "gpt-5.4-mini";
 const STT_MODEL = process.env.OPENAI_TRANSCRIBE_MODEL || "gpt-4o-transcribe";
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || "127.0.0.1";
+// On Render (or any host that sets RENDER) listen on all interfaces so the platform can reach the port.
+const HOST = process.env.HOST || (process.env.RENDER ? "0.0.0.0" : "127.0.0.1");
 const PIN = process.env.DEMO_PIN || "";
 const INDEX = path.join(__dirname, "index.html");
 const BASE = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");

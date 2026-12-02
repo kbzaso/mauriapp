@@ -50,7 +50,7 @@ Créelas en un archivo `.env`. Ese archivo **no se sube al repositorio**.
 |---|---|
 | `AI_KEY` | Clave de OpenAI. Activa el modo con IA, los audios y la lectura de documentos. También sirve `OPENAI_API_KEY`. |
 | `DEMO_PIN` | PIN que pide la página antes de usar la IA. **Obligatorio si la app es pública**, para que nadie más gaste la clave. |
-| `HOST` | `127.0.0.1` por defecto. Use `0.0.0.0` en un servidor o en la red local. |
+| `HOST` | `127.0.0.1` por defecto (en Render usa `0.0.0.0` automáticamente). Use `0.0.0.0` para la red local. |
 | `PORT` | `3000` por defecto. Render y otros servicios lo definen solos. |
 | `OPENAI_MODEL` | Modelo de chat. Por defecto `gpt-5.4-mini`. |
 | `OPENAI_TRANSCRIBE_MODEL` | Modelo de transcripción. Por defecto `gpt-4o-transcribe`. |
@@ -71,7 +71,7 @@ DEMO_PIN=2580
    - Start Command: `npm start`.
 3. Agregue estas variables de entorno:
    - `AI_KEY`: su clave de OpenAI.
-   - `HOST`: `0.0.0.0`. Es obligatoria: sin ella Render no llega a la app.
+   - `HOST` no hace falta: en Render el servidor escucha en `0.0.0.0` automáticamente.
    - `DEMO_PIN`: un PIN a elección.
 4. Abra la URL `https://…onrender.com` en el teléfono.
 
